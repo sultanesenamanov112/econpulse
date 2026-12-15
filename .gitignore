@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.env
+.streamlit/secrets.toml
+
+Get data: download GDP, inflation and so on from the World Bank, plus daily exchange rates for KGS, KZT and UZS. ← you're here
+Clean it: turn the raw rows into a neat table with pandas.
+Check it: catch problems like missing years, wrong types, or garbage like that error page.
+Store it: save the table into a PostgreSQL database online.
+Query it: write SQL to answer questions, like "which country's GDP grew fastest?"
+Automate it: GitHub Actions runs steps 1 to 4 on a schedule.
+Show it: a Streamlit website with Plotly charts.
