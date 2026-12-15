@@ -20,4 +20,4 @@ rows = data[1]
 print("Rows:", len(rows))
 for row in rows[:70]:
     print(row["countryiso3code"], row["date"], row["value"])
-print(rows[0]["value"])
+print(rows[0]["date"])
