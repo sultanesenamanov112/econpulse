@@ -1,5 +1,5 @@
 import requests
-
+import pandas as pd
 # GDP in current US dollars for Kyrgyzstan, Kazakhstan and Uzbekistan
 url = "https://api.worldbank.org/v2/country/KGZ;KAZ;UZB/indicator/NY.GDP.MKTP.CD?format=json&per_page=1000"
 
@@ -18,6 +18,7 @@ data = r.json()
 rows = data[1]
 
 print("Rows:", len(rows))
-for row in rows[:70]:
-    print(row["countryiso3code"], row["date"], row["value"])
-print(rows[0]["date"])
+
+df = pd.DataFrame(rows)
+print(df[["countryiso3code", "date", "value"]])
+df.info()
