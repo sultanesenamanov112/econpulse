@@ -1,3 +1,5 @@
+import time
+
 import requests
 import pandas as pd
 
@@ -5,10 +7,18 @@ import pandas as pd
 def get_indicator(code, name):
     """Download one World Bank indicator and return it as a clean table."""
 
-    # 1. Ask the World Bank, and stop with an error if it did not work
+    # 1. Ask the World Bank. If it fails, wait 30 seconds and try again, up to 5 times
     url = f"https://api.worldbank.org/v2/country/KGZ;KAZ;UZB/indicator/{code}?format=json&per_page=1000"
-    r = requests.get(url, timeout=30)
-    r.raise_for_status()
+    for attempt in range(1, 6):
+        try:
+            r = requests.get(url, timeout=30)
+            r.raise_for_status()
+            break
+        except requests.exceptions.RequestException:
+            print(f"Try {attempt} failed")
+            if attempt == 5:
+                raise
+            time.sleep(30)
 
     # 2. Turn the rows into a table
     df = pd.DataFrame(r.json()[1])

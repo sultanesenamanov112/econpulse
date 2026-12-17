@@ -1,0 +1,29 @@
+name: Daily update
+
+on:
+  schedule:
+    - cron: "17 15 * * *"   # every day at 15:17 UTC
+  workflow_dispatch:        # adds a "Run workflow" button on GitHub
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      # 1. Copy the project onto GitHub's computer
+      - uses: actions/checkout@v7
+
+      # 2. Install Python and the libraries
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install -r requirements.txt
+
+      # 3. Update the database
+      - run: python save_rates.py
+      - run: python save_worldbank.py
