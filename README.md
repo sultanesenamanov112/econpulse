@@ -6,4 +6,4 @@ EconPulse shows GDP in dollars, real economic growth and currency rates for Kaza
 
 For example, in 2015 Kazakhstan's GDP in dollars fell from $221B to $184B, but the economy actually grew 1.2%. The drop came from the tenge losing value against the dollar.
 
-**[Open the live dashboard](PASTE-YOUR-LINK-HERE)**
+**[Open the live dashboard]https://econpulseapp.streamlit.app/**
