@@ -21,6 +21,7 @@ gdp = pd.DataFrame(gdp, columns=["country", "year", "gdp_usd"])
 st.write("In dollars, Kazakhstan's GDP fell sharply in 2015 and 2016. It looks like the economy collapsed.")
 fig = px.line(gdp, x="year", y="gdp_usd", color="country",
                 title="Nominal GDP (USD)",
+                log_y = True,
                 color_discrete_map={"KAZ": "#1f77b4", "KGZ": "#d62728", "UZB": "#2ca02c"},
                 labels={"gdp_usd": "GDP (USD)", "year": "Year", "country": "Country"})
 st.plotly_chart(fig)
